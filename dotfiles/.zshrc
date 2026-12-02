@@ -3,11 +3,51 @@ export PATH="$HOME/.local/bin:$PATH"
 export EDITOR="${EDITOR:-vim}"
 [[ -z "$TERM" || "$TERM" == dumb ]] && export TERM=xterm-256color
 
-# Neon two-line prompt using only Zsh (no Starship/OMZ required).
+# Native Zsh recreation of the p3ta Starship prompt. No Starship/OMZ needed.
 autoload -Uz colors && colors
 setopt PROMPT_SUBST
-PROMPT='%F{51}%n%f%F{244}@%m%f %F{39}%~%f %(?..%F{196}[%?]%f )%F{46}❯%f '
-RPROMPT='%F{244}%D{%H:%M}%f'
+autoload -Uz add-zsh-hook
+
+# Same neon Tokyo Night palette used by the home shell.
+P3TA_PINK=$'\e[38;2;255;106;213m'
+P3TA_BLUE=$'\e[38;2;34;225;255m'
+P3TA_LAVENDER=$'\e[38;2;122;184;255m'
+P3TA_GREEN=$'\e[38;2;0;245;200m'
+P3TA_RED=$'\e[38;2;255;46;99m'
+P3TA_YELLOW=$'\e[38;2;255;230;109m'
+P3TA_MUTED=$'\e[38;2;86;95;137m'
+P3TA_RESET=$'\e[0m'
+
+typeset -g P3TA_GIT_PROMPT=''
+typeset -g P3TA_RUNTIME_PROMPT=''
+
+_p3ta_prompt_update() {
+  local rc=$?
+  local label="${EXEGOL_CONTAINER:-${HOST%%.*}}"
+  local marker
+  (( rc == 0 )) && marker="${P3TA_GREEN}𝘹${P3TA_RESET}" || marker="${P3TA_RED}𝘹${P3TA_RESET}"
+
+  P3TA_GIT_PROMPT=''
+  if command git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
+    local branch remote symbol dirty=''
+    branch="$(command git symbolic-ref --quiet --short HEAD 2>/dev/null || command git rev-parse --short HEAD 2>/dev/null)"
+    remote="$(command git config --get remote.origin.url 2>/dev/null)"
+    [[ "$remote" == *github* ]] && symbol='' || symbol=''
+    [[ -n "$(command git status --porcelain 2>/dev/null)" ]] && dirty=" ${P3TA_YELLOW}●${P3TA_RESET}"
+    P3TA_GIT_PROMPT=" ${P3TA_MUTED}at${P3TA_RESET} ${P3TA_LAVENDER}${symbol} ${branch}${P3TA_RESET}${dirty}"
+  fi
+
+  # Show detected project runtimes on the right, like the Starship setup.
+  P3TA_RUNTIME_PROMPT=''
+  [[ -f pyproject.toml || -f requirements.txt || -n "$VIRTUAL_ENV" ]] && P3TA_RUNTIME_PROMPT+="${P3TA_YELLOW} python ${P3TA_RESET}"
+  [[ -f package.json ]] && P3TA_RUNTIME_PROMPT+="${P3TA_GREEN} node ${P3TA_RESET}"
+  [[ -f Cargo.toml ]] && P3TA_RUNTIME_PROMPT+="${P3TA_RED} rust ${P3TA_RESET}"
+  [[ -f go.mod ]] && P3TA_RUNTIME_PROMPT+="${P3TA_BLUE} go ${P3TA_RESET}"
+
+  PROMPT="${P3TA_PINK}${label}${P3TA_RESET}${P3TA_BLUE} %~${P3TA_RESET}${P3TA_GIT_PROMPT} ${marker} "
+  RPROMPT="${P3TA_RUNTIME_PROMPT}"
+}
+add-zsh-hook precmd _p3ta_prompt_update
 
 # Shared, deduplicated history across tmux panes.
 HISTFILE="$HOME/.zsh_history"

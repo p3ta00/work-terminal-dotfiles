@@ -11,6 +11,11 @@ Included only:
 
 The installer performs **no network calls, package installation, sudo, plugin installation, or shell changes**.
 
+The prompt is implemented entirely in native Zsh—no Starship. It mirrors the
+home prompt with the pink machine/container label, cyan working directory,
+GitHub/Git branch and dirty-state segment, neon success/error marker, and
+right-side project runtime indicators.
+
 ## Transfer and install
 
 Download/transfer this repository while internet is available, then on the offline machine:

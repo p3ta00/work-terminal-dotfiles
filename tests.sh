@@ -3,6 +3,7 @@ set -Eeuo pipefail
 ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 bash -n "$ROOT/install.sh"
 zsh -n "$ROOT/dotfiles/.zshrc"
+zsh -dfc "source '$ROOT/dotfiles/.zshrc'; _p3ta_prompt_update; [[ \$PROMPT == *P3TA* || \$PROMPT == *$'\\e[38;2;255;106;213m'* ]]" 2>/dev/null
 tmux -L work-dotfiles-test -f "$ROOT/dotfiles/.tmux.conf" new-session -d -s verify
 test "$(tmux -L work-dotfiles-test show-options -gv prefix)" = C-a
 tmux -L work-dotfiles-test list-keys | grep -q 'N.*split-window -h'
@@ -13,6 +14,8 @@ if grep -Eq 'apt-get|apt |dnf |yum |pacman |pip |cargo |npm |curl|wget|git clone
   echo 'Forbidden install/network/unrelated-tool reference found' >&2; exit 1
 fi
 grep -q 'up-line-or-beginning-search' "$ROOT/dotfiles/.zshrc"
+grep -q 'add-zsh-hook precmd _p3ta_prompt_update' "$ROOT/dotfiles/.zshrc"
+! grep -qi 'starship init' "$ROOT/dotfiles/.zshrc"
 sandbox="$(mktemp -d)"; trap 'rm -rf "$sandbox"' EXIT
 HOME="$sandbox" "$ROOT/install.sh"
 test -f "$sandbox/.zshrc"
