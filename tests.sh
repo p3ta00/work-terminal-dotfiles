@@ -6,6 +6,8 @@ zsh -n "$ROOT/dotfiles/.zshrc"
 tmux -L work-dotfiles-test -f "$ROOT/dotfiles/.tmux.conf" new-session -d -s verify
 test "$(tmux -L work-dotfiles-test show-options -gv prefix)" = C-a
 tmux -L work-dotfiles-test list-keys | grep -q 'N.*split-window -h'
+tmux -L work-dotfiles-test show-options -gv set-clipboard | grep -qx on
+tmux -L work-dotfiles-test list-keys -T copy-mode-vi | grep -q 'copy-.*-and-cancel'
 tmux -L work-dotfiles-test kill-server
 if grep -Eq 'apt-get|apt |dnf |yum |pacman |pip |cargo |npm |curl|wget|git clone|sudo|chsh|herdr|zellij|nvim' "$ROOT/install.sh" "$ROOT/dotfiles/.zshrc" "$ROOT/dotfiles/.tmux.conf"; then
   echo 'Forbidden install/network/unrelated-tool reference found' >&2; exit 1

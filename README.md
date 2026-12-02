@@ -33,3 +33,17 @@ Type a command prefix such as `nxc`, `nmap`, or `impacket`, then press Up/Down. 
 - Stacked split: `Ctrl+A`, then `M`
 - Rename window: `Ctrl+A`, then `,`
 - Reload configuration: `Ctrl+A`, then `r`
+
+## Copy and paste in tmux
+
+- Enter copy mode: `Ctrl+A`, then `[`
+- Move to the start, press `v`, select with movement keys, then press `y`
+- Paste tmux's most recent buffer: `Ctrl+A`, then `]`
+- Mouse selection also copies when copy mode is active
+- For ordinary Terminator selection/copy, hold `Shift` while selecting, then use
+  `Ctrl+Shift+C`; paste with `Ctrl+Shift+V`
+
+The configuration automatically uses `wl-copy`, `xclip`, or `xsel` if one is
+already installed. It does not install one. Without a helper, tmux retains the
+selection in its own paste buffer and uses terminal clipboard integration when
+supported.
