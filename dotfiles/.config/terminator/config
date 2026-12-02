@@ -1,0 +1,23 @@
+[global_config]
+  title_transmit_bg_color = "#0a0c16"
+[keybindings]
+[profiles]
+  [[default]]
+    background_color = "#0a0c16"
+    background_darkness = 0.96
+    cursor_color = "#5ef6ff"
+    cursor_fg_color = "#0a0c16"
+    foreground_color = "#c8d3f5"
+    palette = "#0a0c16:#ff2e63:#00f5c8:#ffe66d:#4d8dff:#c77dff:#5ef6ff:#c8d3f5:#565f89:#ff4d6d:#5bffd8:#ff9e64:#7ab8ff:#ff6ad5:#22e1ff:#ffffff"
+    use_system_font = True
+    scrollback_infinite = True
+    show_titlebar = False
+[layouts]
+  [[default]]
+    [[[window0]]]
+      type = Window
+      parent = ""
+    [[[child1]]]
+      type = Terminal
+      parent = window0
+[plugins]
