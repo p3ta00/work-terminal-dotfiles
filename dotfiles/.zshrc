@@ -9,14 +9,16 @@ setopt PROMPT_SUBST
 autoload -Uz add-zsh-hook
 
 # Same neon Tokyo Night palette used by the home shell.
-P3TA_PINK=$'\e[38;2;255;106;213m'
-P3TA_BLUE=$'\e[38;2;34;225;255m'
-P3TA_LAVENDER=$'\e[38;2;122;184;255m'
-P3TA_GREEN=$'\e[38;2;0;245;200m'
-P3TA_RED=$'\e[38;2;255;46;99m'
-P3TA_YELLOW=$'\e[38;2;255;230;109m'
-P3TA_MUTED=$'\e[38;2;86;95;137m'
-P3TA_RESET=$'\e[0m'
+# Use Zsh prompt escapes rather than raw ANSI bytes. ZLE knows these are
+# zero-width, preventing Backspace/line-wrap redraw corruption.
+P3TA_PINK='%F{#ff6ad5}'
+P3TA_BLUE='%F{#22e1ff}'
+P3TA_LAVENDER='%F{#7ab8ff}'
+P3TA_GREEN='%F{#00f5c8}'
+P3TA_RED='%F{#ff2e63}'
+P3TA_YELLOW='%F{#ffe66d}'
+P3TA_MUTED='%F{#565f89}'
+P3TA_RESET='%f'
 
 typeset -g P3TA_GIT_PROMPT=''
 typeset -g P3TA_RUNTIME_PROMPT=''

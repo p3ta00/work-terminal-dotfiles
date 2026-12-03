@@ -3,7 +3,7 @@ set -Eeuo pipefail
 ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 bash -n "$ROOT/install.sh"
 zsh -n "$ROOT/dotfiles/.zshrc"
-zsh -dfc "source '$ROOT/dotfiles/.zshrc'; _p3ta_prompt_update; [[ \$PROMPT == *P3TA* || \$PROMPT == *$'\\e[38;2;255;106;213m'* ]]" 2>/dev/null
+zsh -dfc "source '$ROOT/dotfiles/.zshrc'; _p3ta_prompt_update; [[ \$PROMPT == *'%F{#ff6ad5}'* ]]" 2>/dev/null
 tmux -L work-dotfiles-test -f "$ROOT/dotfiles/.tmux.conf" new-session -d -s verify
 test "$(tmux -L work-dotfiles-test show-options -gv prefix)" = C-a
 test "$(tmux -L work-dotfiles-test show-options -gv default-shell)" = /usr/bin/zsh
