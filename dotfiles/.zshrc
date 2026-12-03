@@ -56,6 +56,7 @@ SAVEHIST=100000
 setopt APPEND_HISTORY SHARE_HISTORY EXTENDED_HISTORY
 setopt HIST_IGNORE_ALL_DUPS HIST_FIND_NO_DUPS HIST_REDUCE_BLANKS
 unsetopt INC_APPEND_HISTORY INC_APPEND_HISTORY_TIME HIST_VERIFY
+[[ -e "$HISTFILE" ]] || { : >| "$HISTFILE"; chmod 600 "$HISTFILE" 2>/dev/null; }
 
 # Type "nxc" (or any prefix), then Up/Down for matching commands only.
 bindkey -e

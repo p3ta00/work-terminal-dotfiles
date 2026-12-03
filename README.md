@@ -31,6 +31,16 @@ Existing paths are moved to timestamped `*.p3ta-work-*.bak` backups.
 
 Type a command prefix such as `nxc`, `nmap`, or `impacket`, then press Up/Down. Zsh cycles only history entries beginning with that prefix.
 
+Every new tmux pane explicitly starts `/usr/bin/zsh -l` and shares
+`~/.zsh_history`. After updating an already-running machine, save your work and
+restart the old tmux server once:
+
+```bash
+tmux source-file ~/.tmux.conf
+tmux kill-server
+tmux
+```
+
 ## tmux keys
 
 - Prefix: `Ctrl+A`

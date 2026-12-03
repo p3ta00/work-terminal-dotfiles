@@ -6,6 +6,8 @@ zsh -n "$ROOT/dotfiles/.zshrc"
 zsh -dfc "source '$ROOT/dotfiles/.zshrc'; _p3ta_prompt_update; [[ \$PROMPT == *P3TA* || \$PROMPT == *$'\\e[38;2;255;106;213m'* ]]" 2>/dev/null
 tmux -L work-dotfiles-test -f "$ROOT/dotfiles/.tmux.conf" new-session -d -s verify
 test "$(tmux -L work-dotfiles-test show-options -gv prefix)" = C-a
+test "$(tmux -L work-dotfiles-test show-options -gv default-shell)" = /usr/bin/zsh
+test "$(tmux -L work-dotfiles-test show-options -gv default-command)" = '/usr/bin/zsh -l'
 tmux -L work-dotfiles-test list-keys | grep -q 'N.*split-window -h'
 tmux -L work-dotfiles-test show-options -gv set-clipboard | grep -qx on
 tmux -L work-dotfiles-test list-keys -T copy-mode-vi | grep -q 'copy-.*-and-cancel'
